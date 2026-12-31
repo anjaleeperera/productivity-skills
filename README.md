@@ -2,7 +2,7 @@
 
 ![Productivity Skills](assets/hero.png)
 
-Four skills that let Claude keep your work in order. They track unfinished tasks and goals, file your meeting notes, write the context files that make AI drafts better, and look after your GitHub.
+Seven skills that help you get more done with Claude. They track unfinished work, file your meeting notes, collect posts and transcripts, look after your GitHub, and plan AI teams and mobile apps.
 
 Designed by [Anjalee Perera](https://www.linkedin.com/in/anjaleeperera/), an aspiring marketing engineer in Auckland, New Zealand. I design the workflow, the rules and the checks. Claude writes the code.
 
@@ -16,7 +16,7 @@ Skills are text files that teach an AI agent how to do one job: the steps, the r
 
 ## How Skills Work Together
 
-Each skill looks after one place where work gets lost.
+Four skills look after places where work gets lost.
 
 <pre align="center">
                  ┌──────────────────────────────┐                  
@@ -34,7 +34,19 @@ Each skill looks after one place where work gets lost.
 └───────────┘   └─────────────┘  └─────────────┘  └─────────────┘  
 </pre>
 
-Use one on its own or all four. None of them depends on another.
+Three more help you start something new:
+
+<pre align="center">
+┌──────────────────────┐    ┌──────────────────────┐    ┌──────────────────────┐
+│     cloud-reach      │    │  ai-team-architect   │    │  mobile-app-prompt-  │
+│                      │    │                      │    │  builder             │
+├──────────────────────┤    ├──────────────────────┤    ├──────────────────────┤
+│ a link becomes       │    │ your goal becomes    │    │ an idea becomes      │
+│ a clean note         │    │ a team of skills     │    │ a build brief        │
+└──────────────────────┘    └──────────────────────┘    └──────────────────────┘
+</pre>
+
+Use any of them on its own. None depends on another.
 
 ## Available Skills
 
@@ -57,6 +69,22 @@ Use one on its own or all four. None of them depends on another.
 <td width="50%" valign="top">
 <a href="skills/github-manager/SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-manager-dark.png"><img src="assets/github-manager-light.png" alt="GitHub Manager" width="100%"></picture></a>
 <p><a href="skills/github-manager/SKILL.md"><b>GitHub Manager</b></a><br>Publishes your skills, checks repos for problems and private details, and emails a weekly report.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="skills/cloud-reach/SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cloud-reach-dark.png"><img src="assets/cloud-reach-light.png" alt="Cloud Reach" width="100%"></picture></a>
+<p><a href="skills/cloud-reach/SKILL.md"><b>Cloud Reach</b></a><br>Reads public posts, videos and podcasts from a link, and picks the cheapest tool that works.</p>
+</td>
+<td width="50%" valign="top">
+<a href="skills/ai-team-architect/SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ai-team-architect-dark.png"><img src="assets/ai-team-architect-light.png" alt="AI Team Architect" width="100%"></picture></a>
+<p><a href="skills/ai-team-architect/SKILL.md"><b>AI Team Architect</b></a><br>Designs an AI team for your business, then writes a ready-to-use skill file for every role.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="skills/mobile-app-prompt-builder/SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mobile-app-prompt-builder-dark.png"><img src="assets/mobile-app-prompt-builder-light.png" alt="Mobile App Prompt Builder" width="100%"></picture></a>
+<p><a href="skills/mobile-app-prompt-builder/SKILL.md"><b>Mobile App Prompt Builder</b></a><br>Turns an app idea into a project brief and a prompt you can paste into Claude Code.</p>
 </td>
 </tr>
 </table>
@@ -109,6 +137,9 @@ A Claude plan that supports skills, and these details for the skill you pick:
 | `smart-notes` | Your email, an empty Google Doc | Granola, Composio with Google Docs, Gmail |
 | `context-builder` | Nothing | Nothing |
 | `github-manager` | Your GitHub username, no-reply email, and who your portfolio is for | GitHub, Gmail |
+| `cloud-reach` | Nothing | At least one of Firecrawl, Composio with GetAnyAPI, or Apify (some cost money) |
+| `ai-team-architect` | Nothing | Nothing |
+| `mobile-app-prompt-builder` | Nothing | Nothing. Building the app needs Expo, Supabase and Vercel accounts |
 
 `context-builder` is the easiest one to start with.
 
@@ -131,6 +162,15 @@ Ask for the job in normal words:
 
 "Check my GitHub"
 → Uses github-manager
+
+"Get me the transcript of this video" (paste the link)
+→ Uses cloud-reach
+
+"Design a marketing team for my one-person business"
+→ Uses ai-team-architect
+
+"I have an app idea"
+→ Uses mobile-app-prompt-builder
 ```
 
 You can also call a skill directly, for example `/pending`.
@@ -143,20 +183,27 @@ You can also call a skill directly, for example `/pending`.
 ### Capture
 - `smart-notes` - Granola notes filed in one Google Doc
 - `context-builder` - Brand, project and brief files for better AI drafts
+- `cloud-reach` - Posts, transcripts, comments and profiles from public links
 
 ### Maintain
 - `github-manager` - Publishing, health checks and portfolio advice
+
+### Build
+- `ai-team-architect` - AI team plan plus a skill file per role
+- `mobile-app-prompt-builder` - App brief and Claude Code prompt
 
 ## Design Choices
 
 - **One master list.** The Pending dashboard is the source of truth. Anything you delete there stays deleted.
 - **Notes are copied word for word.** Smart Notes checks the text after saving and never edits an existing note.
 - **Gaps are marked, not guessed.** Context Builder writes MISSING instead of inventing an answer.
+- **Cheapest route first.** Cloud Reach sets a cost limit on every paid call.
+- **Public content only.** Cloud Reach never signs in or opens private accounts.
 - **Ask before every change.** GitHub Manager shows you the change and waits for a yes.
 
 ## What Has Been Tested
 
-The GitHub Manager health check was tested on two real repos. Its publishing steps are new.
+The GitHub Manager health check was tested on two real repos. Its publishing steps are new. The routes marked ✅ in Cloud Reach were tested in November 2026.
 
 My own versions run with my accounts and documents. In these public copies, private details are replaced with placeholders. Nobody has set up the public copies from scratch yet, so please open an issue if a step is unclear.
 
@@ -170,7 +217,7 @@ Pull requests and issues are welcome. Please leave out personal details, passwor
 
 ## Credits
 
-All four are my own designs, with code written by Claude.
+All seven are my own designs, with code written by Claude.
 
 ## License
 
